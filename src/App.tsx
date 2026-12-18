@@ -84,7 +84,7 @@ function Brand({ dark = false }: { dark?: boolean }) {
 
 function App() {
   const [page, setPage] = useState<'login' | 'transition' | 'detail'>('login')
-  const [mistPhase, setMistPhase] = useState<'idle' | 'forming' | 'clearing'>('idle')
+  const [mistPhase, setMistPhase] = useState<'idle' | 'forming' | 'drying' | 'clearing'>('idle')
   const [showPassword, setShowPassword] = useState(false)
   const [category, setCategory] = useState('全部')
 
@@ -95,10 +95,13 @@ function App() {
     setMistPhase('forming')
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.setTimeout(() => {
-      setPage('detail')
-      setMistPhase('clearing')
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      window.setTimeout(() => setMistPhase('idle'), reduceMotion ? 20 : 1400)
+      setMistPhase('drying')
+      window.setTimeout(() => {
+        setPage('detail')
+        setMistPhase('clearing')
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        window.setTimeout(() => setMistPhase('idle'), reduceMotion ? 20 : 1800)
+      }, reduceMotion ? 20 : 900)
     }, reduceMotion ? 20 : 2800)
   }
 

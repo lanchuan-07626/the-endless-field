@@ -51,7 +51,7 @@
 .login-card label span { font: 8px 'Montserrat', sans-serif; color: rgba(244,247,235,.54); letter-spacing: .12em; margin-left: 7px; }
 .login-card input { height: 43px; border: 1px solid rgba(255,255,255,.25); border-radius: 2px; background: rgba(243,247,232,.08); color: white; padding: 0 14px; font-size: 11px; width: 100%; transition: background .25s ease, backdrop-filter .25s ease; }
 .login-card input::placeholder { color: rgba(246,248,237,.5); }
-.login-card input:focus, .login-card input:not(:placeholder-shown) { background: rgba(20,32,23,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.login-card input:focus, .login-card input:not(:placeholder-shown) { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 .login-card input:focus { outline: 1px solid rgba(227,238,205,.8); }
 .login-card label:not(:first-child) { margin-top: 18px; }
 .password-wrap { position: relative; }
@@ -68,9 +68,9 @@
 .footer-index { font: 8px 'Montserrat', sans-serif; margin-left: 23px; }
 .transition-mist { position: fixed; z-index: 10; overflow: hidden; }
 .condensation { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 105%, rgba(235,243,228,.62), transparent 68%), radial-gradient(ellipse at 10% 25%, rgba(233,242,228,.38), transparent 62%), rgba(220,233,218,.08); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); animation: glass-fog 1.35s ease-in-out forwards; }
-.rain-glass { --scene-width: max(100vw, 177.7778vh); --scene-height: max(56.25vw, 100vh); position: absolute; inset: 0; transition: opacity 1.4s ease; }
-.clearing .condensation { animation: glass-clear 1.4s ease-in-out forwards; }
-.clearing .rain-glass { opacity: 0; }
+.rain-glass { --scene-width: max(100vw, 177.7778vh); --scene-height: max(56.25vw, 100vh); position: absolute; inset: 0; transition: opacity .9s ease; }
+.clearing .condensation { animation: glass-clear 1.8s ease-in-out forwards; }
+.drying .rain-glass, .clearing .rain-glass { opacity: 0; }
 .raindrop { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: calc(var(--size) * var(--height)); border-radius: var(--radius); opacity: 0; background-image: radial-gradient(ellipse at 27% 20%, rgba(255,255,255,.85) 0 5%, transparent 19%), radial-gradient(ellipse at 74% 86%, rgba(244,255,248,.3), transparent 30%), url('/images/meadow.jpg'); background-size: 100% 100%, 100% 100%, var(--scene-width) var(--scene-height); background-position: center, center, calc((100vw - var(--scene-width)) / 2 - var(--x)) calc((100vh - var(--scene-height)) / 2 - var(--y)); background-repeat: no-repeat; border: .5px solid rgba(245,255,249,.4); box-shadow: 0 1px 2px rgba(25,49,34,.24), inset -1px -1px 1px rgba(248,255,250,.45), inset 1px 1px 1px rgba(30,60,41,.25); animation: bead-arrive 1.25s ease-out var(--delay) forwards; }
 .raindrop-running { animation: bead-run 2.4s ease-in var(--delay) forwards; }
 .raindrop-running::before { content: ''; position: absolute; width: 35%; height: var(--travel); left: 32%; bottom: 75%; border-radius: 50%; background: linear-gradient(to top, rgba(241,255,247,.22), transparent); filter: blur(1px); }
