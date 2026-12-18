@@ -30,12 +30,19 @@ const stories = [
   { category: '野生动物', en: 'WILDLIFE', title: '林间来信', text: '放慢脚步，听见山雀与风的轻声交谈。', date: '06. 12', image: 'forest', number: '03' },
 ]
 
-const droplets = Array.from({ length: 75 }, (_, index) => ({
-  x: (index * 47 + 7) % 100,
-  y: (index * 67 + 13) % 94,
-  size: 4 + (index * 13 % 14),
-  delay: (index * 37 % 500),
-  travel: 12 + (index * 17 % 48),
+const noise = (seed: number) => {
+  const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453
+  return value - Math.floor(value)
+}
+
+const droplets = Array.from({ length: 160 }, (_, index) => ({
+  x: noise(index * 7 + 1) * 99,
+  y: noise(index * 7 + 2) * 97,
+  size: 2.5 + Math.pow(noise(index * 7 + 3), 2) * 10,
+  height: .75 + noise(index * 7 + 4) * .7,
+  delay: 1150 + noise(index * 7 + 5) * 650,
+  travel: 18 + noise(index * 7 + 6) * 50,
+  radius: `${38 + noise(index + 11) * 22}% ${38 + noise(index + 29) * 22}% ${40 + noise(index + 47) * 20}% ${40 + noise(index + 71) * 20}%`,
 }))
 
 function MovingLandscape() {
@@ -77,6 +84,7 @@ function Brand({ dark = false }: { dark?: boolean }) {
 
 function App() {
   const [page, setPage] = useState<'login' | 'transition' | 'detail'>('login')
+  const [mistPhase, setMistPhase] = useState<'idle' | 'forming' | 'clearing'>('idle')
   const [showPassword, setShowPassword] = useState(false)
   const [category, setCategory] = useState('全部')
 
@@ -84,15 +92,20 @@ function App() {
     event.preventDefault()
     if (page !== 'login') return
     setPage('transition')
+    setMistPhase('forming')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.setTimeout(() => {
       setPage('detail')
+      setMistPhase('clearing')
       window.scrollTo({ top: 0, behavior: 'instant' })
-    }, 1900)
+      window.setTimeout(() => setMistPhase('idle'), reduceMotion ? 20 : 1400)
+    }, reduceMotion ? 20 : 2800)
   }
 
-  if (page === 'detail') {
-    const visibleStories = category === '全部' ? stories : stories.filter((story) => story.category === category)
-    return <div className="detail-page">
+  const visibleStories = category === '全部' ? stories : stories.filter((story) => story.category === category)
+
+  return <>
+    {page === 'detail' ? <div className="detail-page">
       <header className="detail-header">
         <Brand dark />
         <nav className="detail-nav" aria-label="主导航"><a className="active" href="#discover">探索原野</a><a href="#journal">自然手记</a><a href="#about">关于这里</a></nav>
@@ -114,10 +127,7 @@ function App() {
         <section className="closing" id="about"><Icon name="leaf" size={28} /><p>愿你心有山海，眼有星辰。</p><span>STAY WILD, STAY CURIOUS.</span></section>
       </main>
       <footer className="detail-footer"><Brand dark /><span>© 2024 THE ENDLESS FIELD &nbsp; · &nbsp; 与自然，慢慢相处</span><span>MADE FOR NATURE LOVERS</span></footer>
-    </div>
-  }
-
-  return <main className={`landing ${page === 'transition' ? 'is-transitioning' : ''}`}>
+    </div> : <main className={`landing ${page === 'transition' ? 'is-transitioning' : ''}`}>
     <div className="scene" aria-hidden="true"><MovingLandscape /><div className="sunlight" /><div className="tree-light" /><div className="fog fog-one" /><div className="fog fog-two" /><div className="scene-shade" /></div>
     <header className="landing-header"><Brand /><div className="header-right"><span className="header-line" /> 一处与自然相遇的地方 <span className="header-en">A PLACE TO BREATHE</span></div></header>
     <div className="landing-content">
@@ -125,11 +135,12 @@ function App() {
       <section className="login-card" aria-label="登录无尽原野"><div className="card-top"><span>YOUR JOURNEY BEGINS HERE</span><Icon name="leaf" size={19} /></div><div className="card-heading"><span className="small-label">WELCOME BACK</span><h2>欢迎来到原野<span>。</span></h2><p>留一点时间，给自然和自己。</p></div><form onSubmit={enterField}><label htmlFor="account">账号 <span>ACCOUNT</span></label><input id="account" name="account" type="text" placeholder="输入你的账号" autoComplete="username" /><label htmlFor="password">密码 <span>PASSWORD</span></label><div className="password-wrap"><input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="输入你的密码" autoComplete="current-password" /><button type="button" className="eye-button" aria-label={showPassword ? '隐藏密码' : '显示密码'} onClick={() => setShowPassword(!showPassword)}><Icon name="eye" size={18} /></button></div><button className="enter-button" type="submit"><span>登 录 &nbsp; / &nbsp; 进入原野</span><Icon name="arrow" size={19} /></button></form><div className="card-footer"><span>访客体验，无需验证</span><span>TAKE A DEEP BREATH</span></div></section>
     </div>
     <footer className="landing-footer"><div><Icon name="wind" size={16} /><span>微风轻拂</span><i /> <Icon name="sun" size={16} /><span>适合出发</span></div><div className="footer-center"><span /> SCROLL INTO NATURE <span /></div><div>让心，在旷野里呼吸 <span className="footer-index">01 / 01</span></div></footer>
-    {page === 'transition' && <div className="transition-mist" aria-hidden="true">
+  </main>}
+    {mistPhase !== 'idle' && <div className={`transition-mist ${mistPhase}`} aria-hidden="true">
       <div className="condensation" />
-      <div className="rain-glass">{droplets.map((drop, index) => <span key={index} className={`raindrop ${index % 4 === 0 ? 'raindrop-running' : ''}`} style={{ '--x': `${drop.x}%`, '--y': `${drop.y}%`, '--size': `${drop.size}px`, '--delay': `${drop.delay}ms`, '--travel': `${drop.travel}px` } as CSSProperties} />)}</div>
+      <div className="rain-glass">{droplets.map((drop, index) => <span key={index} className={`raindrop ${index % 27 === 0 ? 'raindrop-running' : ''}`} style={{ '--x': `${drop.x}%`, '--y': `${drop.y}%`, '--size': `${drop.size}px`, '--height': drop.height, '--radius': drop.radius, '--delay': `${drop.delay}ms`, '--travel': `${drop.travel}px` } as CSSProperties} />)}</div>
     </div>}
-  </main>
+  </>
 }
 
 export default App
