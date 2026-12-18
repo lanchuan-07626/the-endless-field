@@ -90,3 +90,12 @@
 @media (max-width: 800px) { .landing-header { padding: 25px 6%; }.header-right { font-size: 10px; }.header-en { display: none; }.landing-content { grid-template-columns: 1fr; gap: 28px; width: min(440px, 86%); padding: 30px 0 65px; }.intro-copy h1 { font-size: 37px; margin: 15px 0; line-height: 1.45; }.intro-copy p { font-size: 11px; }.intro-rule { display: none; }.login-card { aspect-ratio: auto; min-height: 440px; }.card-heading { margin-top: 25px; }.landing-footer { padding: 0 6% 25px; }.footer-center, .landing-footer > div:last-child { display: none; }.detail-nav { gap: 20px; }.detail-nav a { font-size: 10px; }.back-button { font-size: 0; }.story-grid { grid-template-columns: repeat(2,1fr); }.detail-footer > span:last-child { display: none; } }
 @media (max-width: 520px) { .header-right { font-size: 9px; }.header-line { width: 20px; }.brand-word { font-size: 14px; }.brand-mark { width: 34px; height: 34px; }.landing-content { padding-top: 20px; }.intro-copy h1 { font-size: 31px; }.intro-copy p { line-height: 2; }.login-card { padding: 24px 25px; min-height: 425px; }.card-heading h2 { font-size: 24px; }.detail-header { height: 68px; padding: 0 5%; }.detail-nav { gap: 15px; }.detail-nav a:nth-child(3) { display: none; }.detail-hero { min-height: 520px; }.hero-content { left: 8%; }.hero-content h1 { font-size: 34px; }.journal { padding: 70px 6% 80px; }.section-heading h2 { font-size: 29px; }.section-heading h2 i { display: block; margin: 8px 0 0; }.section-number { display: none; }.category-bar { gap: 20px; overflow-x: auto; }.category-bar button small { display: none; }.story-grid { grid-template-columns: 1fr; gap: 35px; }.story-image { height: 230px; }.detail-footer { gap: 15px; }.detail-footer > span { text-align: right; line-height: 1.8; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+@media (min-width: 801px) {
+  .landing-content { display: flex; justify-content: center; width: 100%; }
+  .intro-copy { position: absolute; left: 5.1%; width: 25%; }
+  .intro-copy h1 { font-size: clamp(31px, 3.1vw, 48px); }
+  .login-card { width: 438px; }
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  .intro-copy { display: none; }
+}
