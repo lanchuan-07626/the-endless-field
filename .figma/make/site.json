@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A nature-inspired journal for recording wild landscapes, plants, trees, and animals, with immersive scenery that brings the outdoors to life.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
