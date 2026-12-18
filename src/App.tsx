@@ -1,3 +1,91 @@
-export default function App() {
-  return <div className="min-h-screen flex items-center justify-center"></div>
+import { useState, type FormEvent } from 'react'
+
+type IconName = 'leaf' | 'arrow' | 'eye' | 'wind' | 'sun' | 'flower' | 'mountain' | 'bird' | 'back'
+
+function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    leaf: <><path d="M19.5 4.5C12 4.5 5 7.3 5 14a5 5 0 0 0 5 5c6.7 0 9.5-7 9.5-14.5Z"/><path d="M4 20c2.5-4.5 6.3-7.6 11-10"/></>,
+    arrow: <><path d="M4 12h15"/><path d="m14 7 5 5-5 5"/></>,
+    eye: <><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></>,
+    wind: <><path d="M3 8h12.5a3 3 0 1 0-2.8-4"/><path d="M2 12h17a2.5 2.5 0 1 1-2.4 3.3"/><path d="M4 16h7a2.5 2.5 0 1 1-2.3 3.5"/></>,
+    sun: <><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></>,
+    flower: <><circle cx="12" cy="12" r="2"/><path d="M12 10c-3-3-1-6 0-6s3 3 0 6ZM14 12c3-3 6-1 6 0s-3 3-6 0ZM12 14c3 3 1 6 0 6s-3-3 0-6ZM10 12c-3 3-6 1-6 0s3-3 6 0Z"/></>,
+    mountain: <><path d="m2.5 19 6.8-11 3.5 5.5 2.2-3.5 6.5 9H2.5Z"/><path d="m7.8 10.4 1.5 1.3 1.4-1.2"/></>,
+    bird: <><path d="M3 15c4-1 5-6 8-6 2.5 0 3 2 5 2l5-2-2 4c-2 4-5 5-8 4-3 0-5-2-8-2Z"/><path d="m9 11 4 3"/></>,
+    back: <><path d="M20 12H5"/><path d="m10 7-5 5 5 5"/></>,
+  }
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
+
+const categories = [
+  { name: '全部', en: 'ALL', icon: 'leaf' },
+  { name: '原野风光', en: 'LANDSCAPES', icon: 'mountain' },
+  { name: '花草树木', en: 'BOTANICALS', icon: 'flower' },
+  { name: '野生动物', en: 'WILDLIFE', icon: 'bird' },
+] as const
+
+const stories = [
+  { category: '原野风光', en: 'LANDSCAPE', title: '山谷醒来的时候', text: '雾从山间缓缓升起，阳光落在柔软的草坡上。', date: '09. 18', image: 'meadow', number: '01' },
+  { category: '花草树木', en: 'BOTANICAL', title: '野花自有它的去处', text: '在无人经过的小径旁，发现一整个春天。', date: '05. 24', image: 'flowers', number: '02' },
+  { category: '野生动物', en: 'WILDLIFE', title: '林间来信', text: '放慢脚步，听见山雀与风的轻声交谈。', date: '06. 12', image: 'forest', number: '03' },
+]
+
+function Brand({ dark = false }: { dark?: boolean }) {
+  return <div className={`brand ${dark ? 'brand-dark' : ''}`}><span className="brand-mark"><Icon name="leaf" size={21} /></span><span className="brand-word">无尽原野<small>THE ENDLESS FIELD</small></span></div>
+}
+
+function App() {
+  const [page, setPage] = useState<'login' | 'transition' | 'detail'>('login')
+  const [showPassword, setShowPassword] = useState(false)
+  const [category, setCategory] = useState('全部')
+
+  function enterField(event: FormEvent) {
+    event.preventDefault()
+    if (page !== 'login') return
+    setPage('transition')
+    window.setTimeout(() => {
+      setPage('detail')
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }, 1050)
+  }
+
+  if (page === 'detail') {
+    const visibleStories = category === '全部' ? stories : stories.filter((story) => story.category === category)
+    return <div className="detail-page">
+      <header className="detail-header">
+        <Brand dark />
+        <nav className="detail-nav" aria-label="主导航"><a className="active" href="#discover">探索原野</a><a href="#journal">自然手记</a><a href="#about">关于这里</a></nav>
+        <button className="back-button" onClick={() => setPage('login')}><Icon name="back" size={15} /> 返回入口</button>
+      </header>
+      <main>
+        <section className="detail-hero" id="discover">
+          <div className="detail-hero-image" />
+          <div className="detail-hero-shade" />
+          <div className="hero-content"><span className="eyebrow light"><span /> A PLACE TO BREATHE</span><h1>把日子还给<br /><em>山野与微风。</em></h1><p>在这里，收藏自然的每一种模样。<br />让我们慢一点，再慢一点。</p><a href="#journal" className="hero-link">开始探索 <Icon name="arrow" size={16} /></a></div>
+          <div className="hero-side">FIELD NOTES <span> / </span> VOL. 01</div>
+          <div className="hero-bottom"><span>46° 52' N &nbsp; / &nbsp; 09° 50' E</span><span>SCROLL TO EXPLORE <span className="scroll-line" /></span></div>
+        </section>
+        <section className="journal" id="journal">
+          <div className="section-heading"><div><span className="eyebrow"><span /> A LITTLE WILD, A LITTLE FREE</span><h2>自然手记 <i>Field notes.</i></h2><p>记录每一次与自然相遇的瞬间。</p></div><span className="section-number">01 / THE COLLECTION</span></div>
+          <div className="category-bar" role="group" aria-label="筛选手记分类">{categories.map((item) => <button key={item.name} className={category === item.name ? 'selected' : ''} onClick={() => setCategory(item.name)}><Icon name={item.icon} size={16} /><span>{item.name}</span><small>{item.en}</small></button>)}</div>
+          <div className="story-grid">{visibleStories.map((story) => <article className="story-card" key={story.title}><div className={`story-image ${story.image}`}><span className="story-tag">{story.en}</span><span className="story-index">{story.number}</span></div><div className="story-meta"><span>{story.category}</span><span>2024 / {story.date}</span></div><div className="story-title"><h3>{story.title}</h3><Icon name="arrow" size={19} /></div><p>{story.text}</p></article>)}</div>
+        </section>
+        <section className="closing" id="about"><Icon name="leaf" size={28} /><p>愿你心有山海，眼有星辰。</p><span>STAY WILD, STAY CURIOUS.</span></section>
+      </main>
+      <footer className="detail-footer"><Brand dark /><span>© 2024 THE ENDLESS FIELD &nbsp; · &nbsp; 与自然，慢慢相处</span><span>MADE FOR NATURE LOVERS</span></footer>
+    </div>
+  }
+
+  return <main className={`landing ${page === 'transition' ? 'is-transitioning' : ''}`}>
+    <div className="scene" aria-hidden="true"><div className="scene-image" /><div className="tree-motion" /><div className="sunlight" /><div className="fog fog-one" /><div className="fog fog-two" /><div className="scene-shade" /></div>
+    <header className="landing-header"><Brand /><div className="header-right"><span className="header-line" /> 一处与自然相遇的地方 <span className="header-en">A PLACE TO BREATHE</span></div></header>
+    <div className="landing-content">
+      <div className="intro-copy"><span className="eyebrow light"><span /> WELCOME TO THE WILD</span><h1>走进原野，<br /><em>也走进自己。</em></h1><p>山风有信，草木有声。<br />在这里，遇见自然，也遇见生活的另一种可能。</p><div className="intro-rule"><span /> THE ENDLESS FIELD <span> / </span> EST. 2024</div></div>
+      <section className="login-card" aria-label="登录无尽原野"><div className="card-top"><span>YOUR JOURNEY BEGINS HERE</span><Icon name="leaf" size={19} /></div><div className="card-heading"><span className="small-label">WELCOME BACK</span><h2>欢迎来到原野<span>。</span></h2><p>留一点时间，给自然和自己。</p></div><form onSubmit={enterField}><label htmlFor="account">账号 <span>ACCOUNT</span></label><input id="account" name="account" type="text" placeholder="输入你的账号" autoComplete="username" /><label htmlFor="password">密码 <span>PASSWORD</span></label><div className="password-wrap"><input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="输入你的密码" autoComplete="current-password" /><button type="button" className="eye-button" aria-label={showPassword ? '隐藏密码' : '显示密码'} onClick={() => setShowPassword(!showPassword)}><Icon name="eye" size={18} /></button></div><button className="enter-button" type="submit"><span>登 录 &nbsp; / &nbsp; 进入原野</span><Icon name="arrow" size={19} /></button></form><div className="card-footer"><span>访客体验，无需验证</span><span>TAKE A DEEP BREATH</span></div></section>
+    </div>
+    <footer className="landing-footer"><div><Icon name="wind" size={16} /><span>微风轻拂</span><i /> <Icon name="sun" size={16} /><span>适合出发</span></div><div className="footer-center"><span /> SCROLL INTO NATURE <span /></div><div>让心，在旷野里呼吸 <span className="footer-index">01 / 01</span></div></footer>
+    <div className="transition-mist" aria-hidden="true" />
+  </main>
+}
+
+export default App
