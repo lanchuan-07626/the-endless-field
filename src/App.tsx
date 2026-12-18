@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 
 type IconName = 'leaf' | 'arrow' | 'eye' | 'wind' | 'sun' | 'flower' | 'mountain' | 'bird' | 'back'
 
@@ -30,6 +30,47 @@ const stories = [
   { category: '野生动物', en: 'WILDLIFE', title: '林间来信', text: '放慢脚步，听见山雀与风的轻声交谈。', date: '06. 12', image: 'forest', number: '03' },
 ]
 
+const droplets = Array.from({ length: 75 }, (_, index) => ({
+  x: (index * 47 + 7) % 100,
+  y: (index * 67 + 13) % 94,
+  size: 4 + (index * 13 % 14),
+  delay: (index * 37 % 500),
+  travel: 12 + (index * 17 % 48),
+}))
+
+function MovingLandscape() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return <svg className="landscape-art" viewBox="0 0 2048 1152" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wind-displacement" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="7" result="wind">
+          {!reduceMotion && <animate attributeName="baseFrequency" values="0.006 0.012;0.009 0.015;0.006 0.012" dur="8s" repeatCount="indefinite" />}
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="wind" scale="12" xChannelSelector="R" yChannelSelector="G">
+          {!reduceMotion && <animate attributeName="scale" values="-10;14;-10" dur="7s" repeatCount="indefinite" />}
+        </feDisplacementMap>
+      </filter>
+      <filter id="soft-tree-edges"><feGaussianBlur stdDeviation="15" /></filter>
+      <mask id="tree-regions" maskUnits="userSpaceOnUse">
+        <g fill="white" filter="url(#soft-tree-edges)">
+          <ellipse cx="1245" cy="290" rx="42" ry="86" />
+          <ellipse cx="1370" cy="248" rx="43" ry="93" />
+          <ellipse cx="1475" cy="258" rx="35" ry="78" />
+          <ellipse cx="1558" cy="242" rx="39" ry="88" />
+          <ellipse cx="1675" cy="190" rx="59" ry="145" />
+          <ellipse cx="1090" cy="365" rx="35" ry="69" />
+          <ellipse cx="1006" cy="445" rx="38" ry="55" />
+          <ellipse cx="925" cy="454" rx="23" ry="45" />
+          <ellipse cx="1655" cy="568" rx="31" ry="53" />
+          <ellipse cx="615" cy="575" rx="48" ry="41" />
+        </g>
+      </mask>
+    </defs>
+    <image href="/images/meadow.jpg" width="2048" height="1152" />
+    <image href="/images/meadow.jpg" width="2048" height="1152" filter="url(#wind-displacement)" mask="url(#tree-regions)" />
+  </svg>
+}
+
 function Brand({ dark = false }: { dark?: boolean }) {
   return <div className={`brand ${dark ? 'brand-dark' : ''}`}><span className="brand-mark"><Icon name="leaf" size={21} /></span><span className="brand-word">无尽原野<small>THE ENDLESS FIELD</small></span></div>
 }
@@ -46,7 +87,7 @@ function App() {
     window.setTimeout(() => {
       setPage('detail')
       window.scrollTo({ top: 0, behavior: 'instant' })
-    }, 1050)
+    }, 1900)
   }
 
   if (page === 'detail') {
@@ -77,14 +118,17 @@ function App() {
   }
 
   return <main className={`landing ${page === 'transition' ? 'is-transitioning' : ''}`}>
-    <div className="scene" aria-hidden="true"><div className="scene-image" /><div className="tree-motion" /><div className="sunlight" /><div className="fog fog-one" /><div className="fog fog-two" /><div className="scene-shade" /></div>
+    <div className="scene" aria-hidden="true"><MovingLandscape /><div className="sunlight" /><div className="tree-light" /><div className="fog fog-one" /><div className="fog fog-two" /><div className="scene-shade" /></div>
     <header className="landing-header"><Brand /><div className="header-right"><span className="header-line" /> 一处与自然相遇的地方 <span className="header-en">A PLACE TO BREATHE</span></div></header>
     <div className="landing-content">
       <div className="intro-copy"><span className="eyebrow light"><span /> WELCOME TO THE WILD</span><h1>走进原野，<br /><em>也走进自己。</em></h1><p>山风有信，草木有声。<br />在这里，遇见自然，也遇见生活的另一种可能。</p><div className="intro-rule"><span /> THE ENDLESS FIELD <span> / </span> EST. 2024</div></div>
       <section className="login-card" aria-label="登录无尽原野"><div className="card-top"><span>YOUR JOURNEY BEGINS HERE</span><Icon name="leaf" size={19} /></div><div className="card-heading"><span className="small-label">WELCOME BACK</span><h2>欢迎来到原野<span>。</span></h2><p>留一点时间，给自然和自己。</p></div><form onSubmit={enterField}><label htmlFor="account">账号 <span>ACCOUNT</span></label><input id="account" name="account" type="text" placeholder="输入你的账号" autoComplete="username" /><label htmlFor="password">密码 <span>PASSWORD</span></label><div className="password-wrap"><input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="输入你的密码" autoComplete="current-password" /><button type="button" className="eye-button" aria-label={showPassword ? '隐藏密码' : '显示密码'} onClick={() => setShowPassword(!showPassword)}><Icon name="eye" size={18} /></button></div><button className="enter-button" type="submit"><span>登 录 &nbsp; / &nbsp; 进入原野</span><Icon name="arrow" size={19} /></button></form><div className="card-footer"><span>访客体验，无需验证</span><span>TAKE A DEEP BREATH</span></div></section>
     </div>
     <footer className="landing-footer"><div><Icon name="wind" size={16} /><span>微风轻拂</span><i /> <Icon name="sun" size={16} /><span>适合出发</span></div><div className="footer-center"><span /> SCROLL INTO NATURE <span /></div><div>让心，在旷野里呼吸 <span className="footer-index">01 / 01</span></div></footer>
-    <div className="transition-mist" aria-hidden="true" />
+    {page === 'transition' && <div className="transition-mist" aria-hidden="true">
+      <div className="condensation" />
+      <div className="rain-glass">{droplets.map((drop, index) => <span key={index} className={`raindrop ${index % 4 === 0 ? 'raindrop-running' : ''}`} style={{ '--x': `${drop.x}%`, '--y': `${drop.y}%`, '--size': `${drop.size}px`, '--delay': `${drop.delay}ms`, '--travel': `${drop.travel}px` } as CSSProperties} />)}</div>
+    </div>}
   </main>
 }
 
