@@ -9,7 +9,7 @@
   :where(a, button, input):focus-visible { outline: 2px solid #c9d4a4; outline-offset: 4px; }
 }
 :root { color: #f7f8ed; background: #18211b; font-synthesis: none; }
-.landing { min-height: 100svh; position: relative; overflow: hidden; display: flex; flex-direction: column; isolation: isolate; }
+.landing { min-height: 100svh; position: relative; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; isolation: isolate; }
 .scene, .sunlight, .tree-light, .scene-shade, .fog, .transition-mist { position: absolute; inset: 0; pointer-events: none; }
 .scene { z-index: -1; overflow: hidden; background: #17221c; }
 .landscape-art { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -70,7 +70,7 @@
 .rain-glass { position: absolute; inset: 0; transition: opacity 1.4s ease; }
 .clearing .condensation { animation: glass-clear 1.4s ease-in-out forwards; }
 .clearing .rain-glass { opacity: 0; }
-.raindrop { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: calc(var(--size) * var(--height)); border-radius: var(--radius); opacity: 0; background: radial-gradient(ellipse at 28% 22%, rgba(255,255,255,.78) 0 7%, rgba(245,255,249,.18) 20%, transparent 44%), radial-gradient(ellipse at 68% 83%, rgba(239,255,248,.4), transparent 42%), rgba(224,243,232,.08); border: .5px solid rgba(245,255,249,.27); box-shadow: 0 1px 2px rgba(34,62,45,.2), inset -1px -1px 1px rgba(248,255,250,.35), inset 1px 1px 1px rgba(55,87,67,.16); animation: bead-arrive 1.25s ease-out var(--delay) forwards; }
+.raindrop { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: calc(var(--size) * var(--height)); border-radius: var(--radius); opacity: 0; background: radial-gradient(ellipse at 28% 20%, rgba(255,255,255,.65) 0 5%, transparent 20%), radial-gradient(ellipse at 72% 85%, rgba(244,255,248,.24), transparent 34%), transparent; border: .5px solid rgba(245,255,249,.18); box-shadow: 0 1px 2px rgba(34,62,45,.14), inset -1px -1px 1px rgba(248,255,250,.25), inset 1px 1px 1px rgba(55,87,67,.1); backdrop-filter: contrast(1.12) saturate(1.12); -webkit-backdrop-filter: contrast(1.12) saturate(1.12); animation: bead-arrive 1.25s ease-out var(--delay) forwards; }
 .raindrop-running { animation: bead-run 2.4s ease-in var(--delay) forwards; }
 .raindrop-running::before { content: ''; position: absolute; width: 35%; height: var(--travel); left: 32%; bottom: 75%; border-radius: 50%; background: linear-gradient(to top, rgba(241,255,247,.22), transparent); filter: blur(1px); }
 .is-transitioning .landing-content { opacity: .12; filter: blur(8px); transition: opacity 1.1s ease, filter 1.2s ease; }
