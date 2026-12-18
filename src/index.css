@@ -49,8 +49,9 @@
 .login-card form { margin-top: 27px; display: flex; flex-direction: column; }
 .login-card label { font-size: 11px; letter-spacing: .1em; margin-bottom: 9px; }
 .login-card label span { font: 8px 'Montserrat', sans-serif; color: rgba(244,247,235,.54); letter-spacing: .12em; margin-left: 7px; }
-.login-card input { height: 43px; border: 1px solid rgba(255,255,255,.25); border-radius: 2px; background: rgba(243,247,232,.08); color: white; padding: 0 14px; font-size: 11px; width: 100%; }
+.login-card input { height: 43px; border: 1px solid rgba(255,255,255,.25); border-radius: 2px; background: rgba(243,247,232,.08); color: white; padding: 0 14px; font-size: 11px; width: 100%; transition: background .25s ease, backdrop-filter .25s ease; }
 .login-card input::placeholder { color: rgba(246,248,237,.5); }
+.login-card input:focus, .login-card input:not(:placeholder-shown) { background: rgba(20,32,23,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .login-card input:focus { outline: 1px solid rgba(227,238,205,.8); }
 .login-card label:not(:first-child) { margin-top: 18px; }
 .password-wrap { position: relative; }
