@@ -30,6 +30,12 @@ const stories = [
   { category: '野生动物', en: 'WILDLIFE', title: '林间来信', text: '放慢脚步，听见山雀与风的轻声交谈。', date: '06. 12', image: 'forest', number: '03' },
 ]
 
+const fieldPoints = [
+  { title: '远方的房屋', subtitle: 'THE CABIN', description: '山坡深处，一间小屋静静守候着四季与晨雾。', image: '/images/sketch-house.png', x: 59, y: 31, distance: '远处 · 01' },
+  { title: '一棵柏树', subtitle: 'THE CYPRESS', description: '风穿过枝叶，带来属于山野的轻声细语。', image: '/images/sketch-cypress.png', x: 78, y: 39, distance: '山间 · 02' },
+  { title: '脚下的草坪', subtitle: 'THE MEADOW', description: '靠近一些，看见每一株草都在向着光生长。', image: '/images/sketch-grass.png', x: 69, y: 72, distance: '近处 · 03' },
+] as const
+
 const noise = (seed: number) => {
   const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453
   return value - Math.floor(value)
@@ -87,6 +93,7 @@ function App() {
   const [mistPhase, setMistPhase] = useState<'idle' | 'forming' | 'drying' | 'clearing'>('idle')
   const [showPassword, setShowPassword] = useState(false)
   const [category, setCategory] = useState('全部')
+  const [activePoint, setActivePoint] = useState<number | null>(null)
 
   function enterField(event: FormEvent) {
     event.preventDefault()
@@ -106,6 +113,7 @@ function App() {
   }
 
   const visibleStories = category === '全部' ? stories : stories.filter((story) => story.category === category)
+  const selectedPoint = activePoint === null ? null : fieldPoints[activePoint]
 
   return <>
     {page === 'detail' ? <div className="detail-page">
@@ -115,10 +123,22 @@ function App() {
         <button className="back-button" onClick={() => setPage('login')}><Icon name="back" size={15} /> 返回入口</button>
       </header>
       <main>
-        <section className="detail-hero" id="discover">
-          <div className="detail-hero-image" />
+        <section className={`detail-hero ${selectedPoint ? 'is-exploring' : ''}`} id="discover">
+          <div className="detail-hero-image" style={{ transformOrigin: selectedPoint ? `${selectedPoint.x}% ${selectedPoint.y}%` : 'center', transform: selectedPoint ? 'scale(1.18)' : 'scale(1)' }} />
           <div className="detail-hero-shade" />
-          <div className="hero-content"><span className="eyebrow light"><span /> A PLACE TO BREATHE</span><h1>把日子还给<br /><em>山野与微风。</em></h1><p>在这里，收藏自然的每一种模样。<br />让我们慢一点，再慢一点。</p><a href="#journal" className="hero-link">开始探索 <Icon name="arrow" size={16} /></a></div>
+          {!selectedPoint && <div className="hero-content"><span className="eyebrow light"><span /> A PLACE TO BREATHE</span><h1>把日子还给<br /><em>山野与微风。</em></h1><p>在这里，收藏自然的每一种模样。<br />让我们慢一点，再慢一点。</p><a href="#journal" className="hero-link">开始探索 <Icon name="arrow" size={16} /></a></div>}
+          <div className="field-points" aria-label="探索原野中的元素">
+            {fieldPoints.map((point, index) => {
+              const x = selectedPoint ? selectedPoint.x + (point.x - selectedPoint.x) * 1.18 : point.x
+              const y = selectedPoint ? selectedPoint.y + (point.y - selectedPoint.y) * 1.18 : point.y
+              return <button key={point.title} type="button" className={`field-point ${activePoint === index ? 'is-active' : ''}`} style={{ left: `${x}%`, top: `${y}%` }} onClick={() => setActivePoint(index)} aria-label={`探索${point.title}`} aria-pressed={activePoint === index}><span className="point-ring" /><span className="point-label"><small>0{index + 1}</small>{point.title}</span></button>
+            })}
+          </div>
+          {selectedPoint && <div className="field-focus" key={selectedPoint.title} aria-live="polite">
+            <div className="focus-top"><span>FIELD STUDY &nbsp; / &nbsp; {selectedPoint.distance}</span><button type="button" onClick={() => setActivePoint(null)} aria-label="关闭元素详情">×</button></div>
+            <div className="focus-body"><div className="focus-art"><span className="focus-art-number">0{activePoint! + 1}</span><img src={selectedPoint.image} alt={`${selectedPoint.title}的彩铅素描`} /></div><div className="focus-copy"><span className="focus-kicker">{selectedPoint.subtitle}</span><h2>{selectedPoint.title}</h2><p>{selectedPoint.description}</p><span className="focus-rule" /><div className="focus-controls"><span>原野观察 &nbsp; / &nbsp; 0{activePoint! + 1} — 03</span><button type="button" onClick={() => setActivePoint((activePoint! + 1) % fieldPoints.length)} aria-label="查看下一个元素"><Icon name="arrow" size={17} /></button></div></div></div>
+          </div>}
+          {!selectedPoint && <div className="field-hint"><span className="hint-circle" /> 点击圆点，发现原野里的细节 <small>EXPLORE THE FIELD</small></div>}
           <div className="hero-side">FIELD NOTES <span> / </span> VOL. 01</div>
           <div className="hero-bottom"><span>46° 52' N &nbsp; / &nbsp; 09° 50' E</span><span>SCROLL TO EXPLORE <span className="scroll-line" /></span></div>
         </section>
