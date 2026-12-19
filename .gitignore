@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-pages/
+dist-final/
+_backup_before_merge/
 build/
 .cache/
 .env*
