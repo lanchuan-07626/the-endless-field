@@ -1,5 +1,7 @@
 import { useState, type CSSProperties, type FormEvent } from 'react'
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+
 type IconName = 'leaf' | 'arrow' | 'eye' | 'wind' | 'sun' | 'flower' | 'mountain' | 'bird' | 'back'
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
@@ -31,9 +33,9 @@ const stories = [
 ]
 
 const fieldPoints = [
-  { title: '远方的房屋', subtitle: 'THE CABIN', description: '山坡深处，一间小屋静静守候着四季与晨雾。', image: '/images/sketch-house.png', x: 59, y: 31, distance: '远处 · 01' },
-  { title: '一棵柏树', subtitle: 'THE CYPRESS', description: '风穿过枝叶，带来属于山野的轻声细语。', image: '/images/sketch-cypress.png', x: 78, y: 39, distance: '山间 · 02' },
-  { title: '脚下的草坪', subtitle: 'THE MEADOW', description: '靠近一些，看见每一株草都在向着光生长。', image: '/images/sketch-grass.png', x: 69, y: 72, distance: '近处 · 03' },
+  { title: '远方的房屋', subtitle: 'THE CABIN', description: '山坡深处，一间小屋静静守候着四季与晨雾。', image: asset('images/sketch-house.png'), x: 59, y: 31, distance: '远处 · 01' },
+  { title: '一棵柏树', subtitle: 'THE CYPRESS', description: '风穿过枝叶，带来属于山野的轻声细语。', image: asset('images/sketch-cypress.png'), x: 78, y: 39, distance: '山间 · 02' },
+  { title: '脚下的草坪', subtitle: 'THE MEADOW', description: '靠近一些，看见每一株草都在向着光生长。', image: asset('images/sketch-grass.png'), x: 69, y: 72, distance: '近处 · 03' },
 ] as const
 
 const noise = (seed: number) => {
@@ -79,8 +81,8 @@ function MovingLandscape() {
         </g>
       </mask>
     </defs>
-    <image href="/images/meadow.jpg" width="2048" height="1152" />
-    <image href="/images/meadow.jpg" width="2048" height="1152" filter="url(#wind-displacement)" mask="url(#tree-regions)" />
+    <image href={asset('images/meadow.jpg')} width="2048" height="1152" />
+    <image href={asset('images/meadow.jpg')} width="2048" height="1152" filter="url(#wind-displacement)" mask="url(#tree-regions)" />
   </svg>
 }
 
