@@ -2,9 +2,7 @@ node_modules/
 dist/
 dist-pages/
 dist-final/
-_backup_before_merge/
-_serve*/
-_glass_test*/
+_*/
 _*.py
 _*.png
 build/
