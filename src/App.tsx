@@ -1,9 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import LiquidGlass from './liquidGlass/LiquidGlass'
+import FieldAtmosphere from './FieldAtmosphere'
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
-
-const FieldStory = lazy(() => import('./FieldStory'))
 
 type IconName = 'leaf' | 'arrow' | 'eye' | 'wind' | 'sun' | 'flower' | 'mountain' | 'bird' | 'back'
 
@@ -194,7 +193,7 @@ function App() {
     {page === 'detail' ? <div className="detail-page">
       <header className="detail-header">
         <Brand dark />
-        <nav className="detail-nav" aria-label="主导航"><a className="active" href="#discover">探索原野</a><a href="#field-story">原野绘本</a><a href="#journal">自然手记</a></nav>
+        <nav className="detail-nav" aria-label="主导航"><a className="active" href="#discover">探索原野</a><a href="#field-atmosphere">原野气息</a><a href="#journal">自然手记</a></nav>
         <button className="back-button" onClick={() => setPage('login')}><Icon name="back" size={15} /> 返回入口</button>
       </header>
       <main>
@@ -222,7 +221,7 @@ function App() {
           <div className="hero-side">FIELD NOTES <span> / </span> VOL. 01</div>
           <div className="hero-bottom"><span>46° 52' N &nbsp; / &nbsp; 09° 50' E</span><span>SCROLL TO EXPLORE <span className="scroll-line" /></span></div>
         </section>
-        <Suspense fallback={<div style={{ minHeight: '100svh', background: '#17251b' }} aria-hidden="true" />}><FieldStory /></Suspense>
+        <FieldAtmosphere />
         <section className="journal" id="journal">
           <div className="section-heading"><div><span className="eyebrow"><span /> A LITTLE WILD, A LITTLE FREE</span><h2>自然手记 <i>Field notes.</i></h2><p>记录每一次与自然相遇的瞬间。</p></div><span className="section-number">01 / THE COLLECTION</span></div>
           <div className="category-bar" role="group" aria-label="筛选手记分类">{categories.map((item) => <button key={item.name} className={category === item.name ? 'selected' : ''} onClick={() => setCategory(item.name)}><Icon name={item.icon} size={16} /><span>{item.name}</span><small>{item.en}</small></button>)}</div>
