@@ -215,5 +215,11 @@
   box-shadow: inset 0 1px 1px rgba(255,255,255,.52), inset 1px 0 rgba(225,245,255,.2), inset -1px -1px rgba(244,231,209,.14);
   animation: glass-light-breathe 10s ease-in-out infinite alternate;
 }
-.login-card > *, .field-focus > * { position: relative; z-index: 1; }
+.login-card > *, .field-focus > * { position: relative; z-index: 2; }
 @keyframes glass-light-breathe { from { opacity: .55; } to { opacity: .95; } }
+
+/* Liquid glass WebGL layer: renders the refractive glass behind the card content. */
+.login-card { position: relative; overflow: hidden; }
+.liquid-glass-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; border-radius: inherit; }
+/* When WebGL glass is active, hide the CSS reflection layer so it doesn't double up. */
+.glass-webgl-active::before { display: none; }
