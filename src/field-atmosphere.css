@@ -1,0 +1,84 @@
+.field-atmosphere { background: linear-gradient(180deg,#15251b 0,#526a55 90px,#bacab7 230px,#d9e4d7 360px,#d9e4d7 calc(100% - 130px),#f4f5ef 100%); color: #405a45; padding: 270px 6% 112px; overflow: hidden; }
+.atmosphere-inner { max-width: 1150px; margin: 0 auto; }
+.atmosphere-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 52px; }
+.atmosphere-eyebrow { display: flex; align-items: center; gap: 10px; color: #78947b; font: 9px 'Montserrat',sans-serif; letter-spacing: .19em; }
+.atmosphere-eyebrow > span { width: 24px; height: 1px; background: #8da78d; }
+.atmosphere-eyebrow i { color: #afbfaa; font-style: normal; }
+.atmosphere-heading h2 { margin: 19px 0 12px; color: #395b41; font: 400 clamp(29px,3vw,39px) 'Noto Serif SC',serif; letter-spacing: .1em; }
+.atmosphere-heading h2 span { color: #8ba98b; }
+.atmosphere-heading p { color: #879b87; font-size: 12px; letter-spacing: .09em; line-height: 1.9; }
+.atmosphere-heading-side { display: grid; gap: 6px; padding-bottom: 4px; color: #9aaf99; font: 8px 'Montserrat',sans-serif; letter-spacing: .2em; text-align: right; }
+.atmosphere-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-template-rows: 260px 247px auto; gap: 24px; }
+.atmosphere-glass { position: relative; min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.92); border-radius: 27px; background: linear-gradient(135deg,rgba(255,255,255,.74),rgba(244,255,248,.6) 46%,rgba(211,237,237,.56) 78%,rgba(255,250,231,.64)), url('/images/field-atmosphere.jpg') center / cover no-repeat; box-shadow: 0 18px 45px rgba(66,95,69,.16), inset 0 1px 2px rgba(255,255,255,.95), inset 1px 0 rgba(255,255,255,.65), inset -1px -1px rgba(178,211,189,.3); backdrop-filter: blur(7px) saturate(1.24); -webkit-backdrop-filter: blur(7px) saturate(1.24); }
+.atmosphere-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(118deg,rgba(255,255,255,.5),transparent 26%,transparent 65%,rgba(183,224,242,.18) 82%,rgba(255,232,190,.23)); opacity: .7; animation: atmosphere-light 10s ease-in-out infinite alternate; }
+.atmosphere-glass::after { content: ''; position: absolute; inset: 2px; z-index: 0; border: 1px solid rgba(255,255,255,.3); border-radius: 25px; pointer-events: none; }
+.atmosphere-glass > * { position: relative; z-index: 1; }
+@keyframes atmosphere-light { from { opacity: .48; } to { opacity: .9; } }
+.wind-card { grid-column: 1 / 6; grid-row: 1 / 3; padding: 30px 32px; display: flex; flex-direction: column; }
+.humidity-card { grid-column: 6 / 9; grid-row: 1; margin-top: 25px; padding: 24px; }
+.rain-card { grid-column: 9 / 13; grid-row: 1; padding: 24px 27px; }
+.music-card { grid-column: 6 / 13; grid-row: 2; margin-top: 18px; padding: 25px 28px 19px; display: flex; flex-direction: column; justify-content: space-between; }
+.atmosphere-card-head { display: flex; align-items: center; justify-content: space-between; color: #8fa790; font: 8px 'Montserrat',sans-serif; letter-spacing: .16em; }
+.atmosphere-icon { display: grid; place-items: center; width: 37px; height: 37px; color: #718f75; border: 1px solid rgba(255,255,255,.8); border-radius: 13px; background: rgba(255,255,255,.23); box-shadow: inset 0 1px rgba(255,255,255,.8); }
+.atmosphere-card-label { margin-top: 32px; color: #607e64; font: 400 15px 'Noto Serif SC',serif; letter-spacing: .12em; }
+.atmosphere-card-label small { display: inline-block; margin-left: 7px; color: #a4b8a0; font: 7px 'Montserrat',sans-serif; letter-spacing: .12em; }
+.wind-reading, .small-reading { display: flex; align-items: baseline; gap: 7px; color: #4d7154; }
+.wind-reading { margin-top: 18px; }
+.wind-reading strong { font: 400 70px/1 'DM Sans',sans-serif; letter-spacing: -.06em; }
+.wind-reading span, .small-reading span { color: #85a18a; font: 12px 'Montserrat',sans-serif; }
+.atmosphere-description { margin-top: 9px; color: #8da58d; font-size: 11px; letter-spacing: .09em; }
+.wind-illustration { flex: 1; min-height: 100px; display: flex; align-items: center; margin: 20px -8px 16px; color: #a0bba5; }
+.wind-illustration svg { width: 100%; height: 100px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.2; opacity: .65; }
+.wind-illustration path:nth-child(2) { opacity: .5; }.wind-illustration path:nth-child(3) { opacity: .35; }
+.wind-bottom, .atmosphere-card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgba(143,174,145,.23); color: #a2b8a0; font: 8px 'Montserrat',sans-serif; letter-spacing: .12em; }
+.wind-bottom span:last-child { color: #7d9a80; font: 10px 'DM Sans',sans-serif; letter-spacing: .04em; }
+.humidity-card .atmosphere-card-label, .rain-card .atmosphere-card-label { margin-top: 20px; font-size: 13px; }
+.humidity-card .atmosphere-card-label small, .rain-card .atmosphere-card-label small { font-size: 6px; }
+.humidity-content { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.small-reading strong { font: 400 42px/1 'DM Sans',sans-serif; letter-spacing: -.06em; }.small-reading span { font-size: 10px; }
+.humidity-content .atmosphere-description { margin-top: 5px; }
+.humidity-ring { display: grid; place-items: center; width: 67px; height: 67px; flex: none; border-radius: 50%; background: conic-gradient(#91b59a 0 var(--humidity, 0%),rgba(255,255,255,.4) var(--humidity, 0%) 100%); padding: 4px; }
+.humidity-ring span { display: grid; place-items: center; width: 100%; height: 100%; color: #8dac91; border-radius: 50%; background: #e3eee2; }
+.humidity-card .atmosphere-card-foot { margin-top: 10px; padding-top: 10px; }
+.atmosphere-card-foot { font-size: 7px; }.atmosphere-card-foot span { margin: 0 3px; }
+.rain-card .small-reading { margin-top: 10px; }.rain-card .atmosphere-description { margin-top: 5px; }
+.rain-chart { display: flex; align-items: end; gap: 6px; height: 32px; margin-top: 8px; }
+.rain-chart span { flex: 1; max-width: 9px; border-radius: 5px 5px 1px 1px; background: linear-gradient(0deg,rgba(130,172,144,.22),rgba(150,189,158,.65)); }
+.rain-card .atmosphere-card-foot { margin-top: 8px; padding-top: 10px; }
+.music-card-main { display: grid; grid-template-columns: 126px 1fr; align-items: center; gap: 27px; min-width: 0; }
+.music-disc { display: grid; place-items: center; width: 126px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.8); border-radius: 20px; background: linear-gradient(145deg,rgba(235,249,235,.7),rgba(192,219,199,.35)); box-shadow: inset 0 1px rgba(255,255,255,.8); }
+.music-disc-lines { display: grid; place-items: center; width: 87px; height: 87px; color: #85a88a; border: 1px solid rgba(128,165,136,.4); border-radius: 50%; box-shadow: 0 0 0 8px rgba(255,255,255,.12),0 0 0 9px rgba(128,165,136,.2),0 0 0 17px rgba(255,255,255,.1); }
+.music-copy { min-width: 0; }.music-overline { display: flex; align-items: center; gap: 6px; color: #98af98; font: 7px 'Montserrat',sans-serif; letter-spacing: .13em; }
+.music-copy h3 { margin: 9px 0 5px; color: #527458; font: 400 19px 'Noto Serif SC',serif; letter-spacing: .1em; }
+.music-copy p { color: #93aa92; font-size: 10px; letter-spacing: .06em; }.music-copy p span { margin: 0 4px; color: #bdcbbb; }
+.music-player { display: flex; align-items: center; gap: 12px; margin-top: 17px; }
+.music-player button { display: grid; place-items: center; flex: none; border: 0; background: transparent; color: #8ba78d; }
+.music-player .music-play { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.86); border-radius: 50%; background: rgba(244,253,241,.54); color: #678f6f; box-shadow: inset 0 1px rgba(255,255,255,.8); }
+.music-small-control { opacity: .7; }.music-small-control:hover, .music-small-control.is-active { opacity: 1; color: #628b6a; }
+.music-progress { min-width: 50px; flex: 1; }.music-progress input { display: block; width: 100%; height: 3px; margin: 0; appearance: none; -webkit-appearance: none; border-radius: 4px; background: linear-gradient(to right,#8bae91 var(--progress),rgba(150,180,153,.3) var(--progress)); cursor: pointer; }
+.music-progress input::-webkit-slider-thumb { width: 7px; height: 7px; appearance: none; -webkit-appearance: none; border-radius: 50%; background: #7eaa85; }.music-progress input::-moz-range-thumb { width: 7px; height: 7px; border: 0; border-radius: 50%; background: #7eaa85; }
+.music-progress > div { display: flex; justify-content: space-between; margin-top: 6px; color: #9fb49e; font: 8px 'Montserrat',sans-serif; }.music-sound { color: #99b19a; }
+.music-copy .music-error { margin-top: 8px; color: #8a5d50; }
+.music-card-foot { display: flex; justify-content: space-between; border-top: 1px solid rgba(143,174,145,.23); padding-top: 13px; color: #9db29c; font: 7px 'Montserrat',sans-serif; letter-spacing: .13em; }
+.atmosphere-note { grid-column: 1 / 6; grid-row: 3; position: relative; padding: 6px 0 0 31px; color: #78977c; }
+.note-line { position: absolute; left: 0; top: 12px; width: 17px; height: 1px; background: #9bb39a; }
+.atmosphere-note p { font: 400 16px/1.9 'Noto Serif SC',serif; letter-spacing: .12em; }.atmosphere-note em { font-style: normal; color: #9baf98; }.atmosphere-note small { display: block; margin-top: 13px; color: #a7bba4; font: 7px 'Montserrat',sans-serif; letter-spacing: .18em; }.atmosphere-data-note { margin-top: 20px; color: #9caf99; font-size: 10px; letter-spacing: .05em; }
+@media (max-width: 900px) { .atmosphere-grid { grid-template-rows: 260px 247px auto; gap: 15px; }.wind-card { padding: 25px; }.humidity-card,.rain-card { padding: 20px; }.music-card { padding: 22px; }.music-card-main { grid-template-columns: 100px 1fr; gap: 19px; }.music-disc { width: 100px; }.music-disc-lines { width: 66px; height: 66px; }.humidity-ring { width: 50px; height: 50px; }.humidity-card .atmosphere-card-foot { font-size: 6px; } }
+@media (max-width: 700px) { .field-atmosphere { padding: 205px 6% 85px; }.atmosphere-heading { margin-bottom: 32px; }.atmosphere-heading-side { display: none; }.atmosphere-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; gap: 14px; }.wind-card { grid-column: 1 / 3; grid-row: auto; min-height: 310px; }.wind-illustration { min-height: 65px; margin: 5px 0; }.wind-illustration svg { height: 70px; }.wind-reading strong { font-size: 57px; }.humidity-card,.rain-card { grid-column: auto; grid-row: auto; min-height: 235px; margin: 0; padding: 19px; }.humidity-card { margin-top: 17px; }.music-card { grid-column: 1 / 3; grid-row: auto; min-height: 220px; margin-top: 3px; }.atmosphere-note { grid-column: 1 / 3; grid-row: auto; margin-top: 12px; }.atmosphere-card-label small { display: block; margin: 5px 0 0; }.humidity-card .atmosphere-card-label,.rain-card .atmosphere-card-label { margin-top: 17px; }.humidity-ring { width: 55px; height: 55px; }.atmosphere-card-foot { letter-spacing: .05em; } }
+@media (max-width: 430px) { .music-card-main { grid-template-columns: 74px 1fr; gap: 14px; }.music-disc { width: 74px; border-radius: 16px; }.music-disc-lines { width: 49px; height: 49px; box-shadow: 0 0 0 5px rgba(255,255,255,.12),0 0 0 6px rgba(128,165,136,.2); }.music-player { gap: 8px; }.music-sound { display: none; }.music-copy h3 { font-size: 17px; }.humidity-card,.rain-card { padding: 16px; }.small-reading strong { font-size: 36px; }.humidity-ring { width: 43px; height: 43px; }.atmosphere-card-foot { font-size: 6px; } }
+
+.atmosphere-grid [data-atmosphere-reveal] { opacity: 0; visibility: hidden; transform: translateY(38px) scale(.9); }
+.atmosphere-grid [data-revealed='true'] { visibility: visible; animation: atmosphere-pop 1s cubic-bezier(.22,.75,.24,1) both; }
+.atmosphere-grid .humidity-card[data-revealed='true'] { animation-delay: .08s; }
+.atmosphere-grid .rain-card[data-revealed='true'] { animation-delay: .16s; }
+.atmosphere-grid .music-card[data-revealed='true'] { animation-delay: .08s; }
+@keyframes atmosphere-pop { 0% { opacity: 0; transform: translateY(38px) scale(.9); } 60% { opacity: 1; transform: translateY(-8px) scale(1.025); } 82% { transform: translateY(2px) scale(.995); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+.wind-illustration path { stroke-dasharray: 620; stroke-dashoffset: 620; transition: stroke-dashoffset 1.8s ease .2s; }
+.wind-card[data-revealed='true'] .wind-illustration path { stroke-dashoffset: 0; }
+.rain-chart span { transform: scaleY(0); transform-origin: bottom; transition: transform 1s cubic-bezier(.2,.8,.3,1.1) .35s; }
+.rain-card[data-revealed='true'] .rain-chart span { transform: scaleY(1); }
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-grid [data-atmosphere-reveal] { opacity: 1; visibility: visible; transform: none; }
+  .wind-illustration path { stroke-dashoffset: 0; }
+  .rain-chart span { transform: none; }
+}
