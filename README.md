@@ -8,7 +8,7 @@
 
 ## 在线预览
 
-- GitHub Pages：https://lanchuan-07626.github.io/tne-endless-field/
+- GitHub Pages：https://lanchuan-07626.github.io/the-endless-field/
 
 ## 技术栈
 
