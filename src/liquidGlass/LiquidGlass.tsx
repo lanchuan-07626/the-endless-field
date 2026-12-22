@@ -137,11 +137,13 @@ export default function LiquidGlass({ backgroundUrl, radius = 28, onReady }: Pro
       const h = canvas.height
       if (w < 2 || h < 2) return
 
-      // 玻璃形状按像素尺寸计算（与 shader 的像素坐标系一致）。
+      // 坐标系：u_shapeWidth/Height/Radius 与 contour 用 CSS 像素；
+      // u_resolution / u_mouseSpring 用设备像素（左下角原点）。
+      // 玻璃中心 u_mouseSpring 固定在 canvas 中心 [w/2, h/2]，铺满登录框。
       const g: RectangleGeometry = {
-        width: rect.width * dpr,
-        height: rect.height * dpr,
-        radius: radius * dpr,
+        width: rect.width,
+        height: rect.height,
+        radius,
         smoothing: P.shapeSmoothing / 100,
       }
       const key = Object.values(g).join(',')
@@ -159,16 +161,16 @@ export default function LiquidGlass({ backgroundUrl, radius = 28, onReady }: Pro
         u_dpr: dpr,
         u_blurWeights: blurWeights,
         u_blurRadius: P.blurRadius,
-        u_mouse: [0, 0],
-        u_mouseSpring: [0, 0],
+        u_mouse: [w / 2, h / 2],
+        u_mouseSpring: [w / 2, h / 2],
         u_shapeWidth: g.width,
         u_shapeHeight: g.height,
-        u_shapeRadius: radius * dpr,
+        u_shapeRadius: radius,
         u_cornerHorizontal: corners.horizontal,
         u_cornerVertical: corners.vertical,
         u_mergeRate: P.mergeRate,
         u_glareAngle: (P.glareAngle * Math.PI) / 180,
-        u_showShape1: 1,
+        u_showShape1: 0,
       })
 
       renderer.render({
