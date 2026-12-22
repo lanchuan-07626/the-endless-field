@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import LiquidGlass from './liquidGlass/LiquidGlass'
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
@@ -100,27 +101,21 @@ function App() {
   const [activePoint, setActivePoint] = useState<number | null>(0)
   const [cameraPoint, setCameraPoint] = useState<number | null>(null)
   const [travelTarget, setTravelTarget] = useState<number | null>(null)
-  const [isTraveling, setIsTraveling] = useState(true)
+  const [isTraveling, setIsTraveling] = useState(false)
   const [ripplePoint, setRipplePoint] = useState<number | null>(null)
+  const [glassReady, setGlassReady] = useState(false)
   const travelTimers = useRef<number[]>([])
 
   useEffect(() => {
     if (page !== 'detail') return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setActivePoint(0)
+    // 进入详情页先展示完整原野全景，由用户主动点击定位点再推进镜头。
+    setActivePoint(null)
     setCameraPoint(null)
-    setTravelTarget(0)
-    setIsTraveling(true)
+    setTravelTarget(null)
+    setIsTraveling(false)
     setRipplePoint(null)
-    travelTimers.current.push(window.setTimeout(() => setCameraPoint(0), reduceMotion ? 0 : 250))
-    travelTimers.current.push(window.setTimeout(() => {
-      setIsTraveling(false)
-      setTravelTarget(null)
-    }, reduceMotion ? 20 : 2050))
-    return () => {
-      travelTimers.current.forEach(window.clearTimeout)
-      travelTimers.current = []
-    }
+    travelTimers.current.forEach(window.clearTimeout)
+    travelTimers.current = []
   }, [page])
 
   function travelTo(index: number) {
@@ -241,7 +236,7 @@ function App() {
     <header className="landing-header"><Brand /><div className="header-right"><span className="header-line" /> 一处与自然相遇的地方 <span className="header-en">A PLACE TO BREATHE</span></div></header>
     <div className="landing-content">
       <div className="intro-copy"><span className="eyebrow light"><span /> WELCOME TO THE WILD</span><h1>走进原野，<br /><em>也走进自己。</em></h1><p>山风有信，草木有声。<br />在这里，遇见自然，也遇见生活的另一种可能。</p><div className="intro-rule"><span /> THE ENDLESS FIELD <span> / </span> EST. 2024</div></div>
-      <section style={{ boxShadow: "none", borderColor: "rgba(255, 255, 255, 0.23)", opacity: 1 }} className="login-card" aria-label="登录无尽原野"><div className="card-top"><span>YOUR JOURNEY BEGINS HERE</span><Icon name="leaf" size={19} /></div><div className="card-heading"><span className="small-label">WELCOME BACK</span><h2>欢迎来到原野<span>。</span></h2><p>留一点时间，给自然和自己。</p></div><form onSubmit={enterField}><label htmlFor="account">账号 <span>ACCOUNT</span></label><input id="account" name="account" type="text" placeholder="输入你的账号" autoComplete="username" /><label htmlFor="password">密码 <span>PASSWORD</span></label><div className="password-wrap"><input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="输入你的密码" autoComplete="current-password" /><button type="button" className="eye-button" aria-label={showPassword ? '隐藏密码' : '显示密码'} onClick={() => setShowPassword(!showPassword)}><Icon name="eye" size={18} /></button></div><button className="enter-button" type="submit"><span>登 录 &nbsp; / &nbsp; 进入原野</span><Icon name="arrow" size={19} /></button></form><div className="card-footer"><span>访客体验，无需验证</span><span>TAKE A DEEP BREATH</span></div></section>
+      <section style={{ boxShadow: "none", borderColor: "rgba(255, 255, 255, 0.23)", opacity: 1, ...(glassReady ? { background: "transparent", backdropFilter: "none", WebkitBackdropFilter: "none" } : {}) }} className={`login-card ${glassReady ? 'glass-webgl-active' : ''}`} aria-label="登录无尽原野"><LiquidGlass backgroundUrl={asset('images/meadow.jpg')} radius={28} onReady={setGlassReady} /><div className="card-top"><span>YOUR JOURNEY BEGINS HERE</span><Icon name="leaf" size={19} /></div><div className="card-heading"><span className="small-label">WELCOME BACK</span><h2>欢迎来到原野<span>。</span></h2><p>留一点时间，给自然和自己。</p></div><form onSubmit={enterField}><label htmlFor="account">账号 <span>ACCOUNT</span></label><input id="account" name="account" type="text" placeholder="输入你的账号" autoComplete="username" /><label htmlFor="password">密码 <span>PASSWORD</span></label><div className="password-wrap"><input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="输入你的密码" autoComplete="current-password" /><button type="button" className="eye-button" aria-label={showPassword ? '隐藏密码' : '显示密码'} onClick={() => setShowPassword(!showPassword)}><Icon name="eye" size={18} /></button></div><button className="enter-button" type="submit"><span>登 录 &nbsp; / &nbsp; 进入原野</span><Icon name="arrow" size={19} /></button></form><div className="card-footer"><span>访客体验，无需验证</span><span>TAKE A DEEP BREATH</span></div></section>
     </div>
     <footer className="landing-footer"><div><Icon name="wind" size={16} /><span>微风轻拂</span><i /> <Icon name="sun" size={16} /><span>适合出发</span></div><div className="footer-center"><span /> SCROLL INTO NATURE <span /></div><div>让心，在旷野里呼吸 <span className="footer-index">01 / 01</span></div></footer>
   </main>}
