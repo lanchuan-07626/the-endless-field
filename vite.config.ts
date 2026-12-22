@@ -1,6 +1,7 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import glsl from 'vite-plugin-glsl'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -25,6 +26,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
 react(),
+      glsl({ warnDuplicatedImports: true, removeDuplicatedImports: true }),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
